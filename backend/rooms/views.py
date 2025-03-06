@@ -320,6 +320,7 @@ def find_similar_words(word, embeddings, top_n=30):
     for vocab_word, vocab_vector in embeddings.items():
         similarity = cosine_similarity(word_vector, vocab_vector)
         similar_words.append((vocab_word, similarity))
+    print(similar_words)
     
     # Sort by similarity and return the top N similar words
     similar_words.sort(key=lambda x: x[1], reverse=True)

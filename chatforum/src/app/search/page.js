@@ -1,4 +1,4 @@
-"use client";
+"use client"
 import React, { useEffect, useState } from "react";
 import Layout from "../components/layout/Layout";
 import axios from "axios";
@@ -15,11 +15,9 @@ export default function Room() {
     const [isLoading, setIsLoading] = useState(false)
     const [threads, setThreads] = useState([])
 
-
     useEffect(() => {
 
     }, [])
-
 
     const handleSubmitThreadQueries = async () => {
         try {
@@ -31,7 +29,6 @@ export default function Room() {
                 withCredentials: true,
             })
             console.log(response.data.threads)
-            console.log(response.data)
             setThreads(response.data.threads)
         } catch (err) {
             console.log(err)
@@ -51,35 +48,43 @@ export default function Room() {
                 <div className="mb-10 flex justify-center">
                     <div className="bg-white w-1/2 flex justify-center items-center p-2 rounded-md gap-x-3 shadow-gray-500 shadow-sm">
                         <IoSearchSharp className=" text-xl" />
-                        <input name="query" type="search" className="outline-none w-full" placeholder="Search Specific Threads" onChange={(e) => setThreadQuery({ [e.target.name]: e.target.value })} />
+                        <input 
+                            name="query" 
+                            type="search" 
+                            className="outline-none w-full" 
+                            placeholder="Search Specific Threads" 
+                            onChange={(e) => setThreadQuery({ [e.target.name]: e.target.value })} 
+                        />
                         <button className=" text-gray-600" onClick={handleSubmitThreadQueries}>Search</button>
                     </div>
                 </div>
 
                 {isLoading && <MagnifyingGlass />}
                 <div className="space-y-4 mt-10">
-                    {threads.map((thread) => (
-                        <div key={thread.id} className="bg-white p-4 rounded-lg shadow-md border border-gray-200">
-
-                            <p className="text-sm text-gray-600 font-semibold">
-                                Room: {thread.roomname}
-                            </p>
-                            <ThreadCard
-                                id={thread.id}
-                                title={thread.title}
-                                description={thread.description}
-                                roomname={thread.roomname}
-                                created_by={thread.created_by['username'] || thread.created_by}
-                                basepath={"/rooms"}
-                            />
-                            <p className="text-sm text-gray-600 font-semibold">
-                                Similarity Score: {thread.similarity_score}
-                            </p>
-                        </div>
-                    ))}
+                    {/* Conditionally render "No threads found" if no threads are available */}
+                    {threads.length === 0 ? (
+                        <p className="text-center text-xl text-gray-600">No threads found</p>
+                    ) : (
+                        threads.map((thread) => (
+                            <div key={thread.id} className="bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                                <p className="text-sm text-gray-600 font-semibold">
+                                    Room: {thread.roomname}
+                                </p>
+                                <ThreadCard
+                                    id={thread.id}
+                                    title={thread.title}
+                                    description={thread.description}
+                                    roomname={thread.roomname}
+                                    created_by={thread.created_by['username'] || thread.created_by}
+                                    basepath={"/rooms"}
+                                />
+                                <p className="text-sm text-gray-600 font-semibold">
+                                    Similarity Score: {thread.similarity_score}
+                                </p>
+                            </div>
+                        ))
+                    )}
                 </div>
-
-
             </div>
         </Layout>
     );

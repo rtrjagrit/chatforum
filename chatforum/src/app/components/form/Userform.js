@@ -43,17 +43,20 @@ export default function Userform() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-800 to-gray-900 overflow-hidden py-10">
-      {/* Background Design */}
-      <div className="absolute -bottom-20 -left-40 w-[500px] h-[500px] bg-gradient-to-br from-gray-700 to-gray-600 rounded-full opacity-30 transform rotate-45 z-0"></div>
-      <div className="absolute -top-40 -right-20 w-[700px] h-[700px] bg-gradient-to-br from-gray-600 to-gray-700 rounded-full opacity-30 transform rotate-45 z-0"></div>
+    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 to-purple-900 overflow-hidden py-10">
+      <div className="absolute -bottom-20 -left-40 w-[500px] h-[500px] bg-gradient-to-br from-blue-700 to-purple-600 rounded-full opacity-30 transform rotate-45 z-0"></div>
+      <div className="absolute -top-40 -right-20 w-[700px] h-[700px] bg-gradient-to-br from-blue-600 to-purple-700 rounded-full opacity-30 transform rotate-45 z-0"></div>
 
       {/* Signup Form */}
       <div className="relative z-10 bg-white p-6 rounded-lg shadow-lg w-full max-w-lg transform hover:scale-105 transition-transform duration-300 ease-in-out">
         <div className="flex justify-center mb-6">
-          <img src="/logo/logo.png" alt="ChatForum Logo" className=" w-20 h-20" />
+          <img
+            src="/logo/logo.png"
+            alt="ChatForum Logo"
+            className=" w-20 h-20"
+          />
         </div>
-        <h2 className="text-4xl font-extrabold mb-2 text-center text-gray-700">
+        <h2 className="text-4xl font-extrabold mb-2 text-center text-purple-700">
           Join ChatForum
         </h2>
         <p className="text-center text-gray-500 mb-8">
@@ -103,7 +106,7 @@ export default function Userform() {
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full bg-gray-700 text-white p-3 rounded-lg shadow-md hover:bg-purple-800 transition-colors duration-300"
+            className="w-full bg-purple-700 text-white p-3 rounded-lg shadow-md hover:bg-purple-800 transition-colors duration-300"
           >
             Sign Up
           </button>
