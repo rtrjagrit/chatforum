@@ -8,20 +8,25 @@ import Navbar from "../components/navbar/Navbar";
 import { useRouter } from "next/navigation";
 import Layout from "../components/layout/Layout";
 import { IoIosNotifications } from "react-icons/io";
+import { API_BASE_URL } from "@/config/api";
+import useAuthGuard from "@/helpers/useAuthGuard";
 
 export default function AdminPanel() {
+    const authChecked = useAuthGuard({ adminOnly: true });
     const router = useRouter();
     const [profileUrl, setProfileUrl] = useState("");
     const [profileDetails, setProfileDetails] = useState({});
 
     useEffect(() => {
-        getUserProfile();
-    }, []);
+        if (authChecked) getUserProfile();
+    }, [authChecked]);
+
+    if (!authChecked) return null;
 
     const getUserProfile = async () => {
         const csrftoken = await getcsrftoken();
         const response = await axios.get(
-            "http://localhost:8000/api/getprofiledata/",
+            `${API_BASE_URL}/api/getprofiledata/`,
             {
                 headers: {
                     "X-CSRFToken": csrftoken.value,

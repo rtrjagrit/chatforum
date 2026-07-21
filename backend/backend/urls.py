@@ -11,5 +11,6 @@ urlpatterns = [
     
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Served unconditionally (not just in DEBUG) since this project has no
+# external file storage (e.g. S3) configured for the deployed environment.
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

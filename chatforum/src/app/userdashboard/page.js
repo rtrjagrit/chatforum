@@ -6,8 +6,11 @@ import { IoIosNotifications } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import Layout from "../components/layout/Layout";
 import Link from "next/link";
+import { API_BASE_URL } from "@/config/api";
+import useAuthGuard from "@/helpers/useAuthGuard";
 
 export default function UserDashboard() {
+  const authChecked = useAuthGuard();
   const router = useRouter();
   let createdThreads=[]
   const [profileUrl, setProfileUrl] = useState("");
@@ -18,18 +21,21 @@ export default function UserDashboard() {
   const [joinedRoomsLength, setJoinedRoomsLength] = useState(null)
 
   useEffect(() => {
+    if (!authChecked) return;
     getUserProfile();
     getJoinedThreads();
     getJoinedRooms();
     getCreatedThreads();
-    
 
-  }, []);
+
+  }, [authChecked]);
+
+  if (!authChecked) return null;
 
   const getUserProfile = async () => {
     const csrftoken = await getcsrftoken();
     const response = await axios.get(
-      "http://localhost:8000/api/getprofiledata/",
+      `${API_BASE_URL}/api/getprofiledata/`,
       {
         headers: {
           "X-CSRFToken": csrftoken.value,
@@ -44,7 +50,7 @@ export default function UserDashboard() {
   };
   const getJoinedThreads = async () => {
     const csrftoken = await getcsrftoken()
-    const response = await axios.get("http://localhost:8000/api/getJoinedThreads/", {
+    const response = await axios.get(`${API_BASE_URL}/api/getJoinedThreads/`, {
       headers: {
         "X-CSRFToken": csrftoken.value, // Include the CSRF token in the request headers
       },
@@ -63,7 +69,7 @@ export default function UserDashboard() {
   }
   const getJoinedRooms = async () => {
     const csrftoken = await getcsrftoken();
-    const response = await axios.get("http://localhost:8000/api/getJoinedRooms/",
+    const response = await axios.get(`${API_BASE_URL}/api/getJoinedRooms/`,
       {
         headers: {
           "X-CSRFToken": csrftoken.value,
@@ -78,7 +84,7 @@ export default function UserDashboard() {
   }
   const getCreatedThreads = async () => {
     const csrftoken = await getcsrftoken();
-    const response = await axios.get("http://localhost:8000/api/getCreatedThreads/",
+    const response = await axios.get(`${API_BASE_URL}/api/getCreatedThreads/`,
       {
         headers: {
           "X-CSRFToken": csrftoken.value,
@@ -163,7 +169,7 @@ export default function UserDashboard() {
                       </span>
                       <p className="text-gray-700 text-sm md:text-base">
                         <span className="font-medium text-gray-900">You</span> have created a thread in
-                        <Link href={`/rooms/${recentthread.room.name}`}>
+                        <Link href={`/rooms/${encodeURIComponent(recentthread.room.name)}`}>
                           <span className="font-semibold text-blue-600"> {recentthread.room.name}</span>.
                         </Link>
                       </p>

@@ -6,6 +6,7 @@ import getcsrftoken from "@/helpers/getcsrftoken";
 import { IoSearchSharp } from "react-icons/io5";
 import { MagnifyingGlass } from 'react-loader-spinner'
 import ThreadCard from "../components/threadcard/Threadcard";
+import { API_BASE_URL } from "@/config/api";
 
 export default function Room() {
 
@@ -24,7 +25,7 @@ export default function Room() {
             setThreads([])
             setIsLoading(true)
             const csrftoken = await getcsrftoken()
-            const response = await axios.post(`http://localhost:8000/api/getallthreads/`, threadquery, {
+            const response = await axios.post(`${API_BASE_URL}/api/getallthreads/`, threadquery, {
                 headers: { "X-CSRFToken": csrftoken.value },
                 withCredentials: true,
             })

@@ -6,7 +6,8 @@ export default function ThreadCard({ id, title, roomname, basepath, created_by, 
   const router = useRouter()
   const path = usePathname()
   const joinChat = () => {
-    router.push(`${basepath}/${roomname}/${id}?roomname=${roomname}`);
+    const encodedRoomname = encodeURIComponent(roomname);
+    router.push(`${basepath}/${encodedRoomname}/${id}?roomname=${encodedRoomname}`);
   }
   return (
     <div className="w-full p-4 bg-white rounded-lg shadow-md mb-4 border border-gray-200 hover:shadow-lg transition-shadow duration-300">

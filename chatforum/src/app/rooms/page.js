@@ -6,17 +6,21 @@ import getcsrftoken from "@/helpers/getcsrftoken";
 import Link from "next/link";
 import Roomcard from "../components/roomcard/Roomcard";
 import { ToastContainer, toast } from "react-toastify";
+import { API_BASE_URL } from "@/config/api";
+import useAuthGuard from "@/helpers/useAuthGuard";
 
 export default function Room() {
-
+    const authChecked = useAuthGuard();
     const [searchQuery, setSearchQuery] = useState('');
     const [rooms, setRooms] = useState([]);
 
 
 
     useEffect(() => {
-        getAvailableRooms();
-    }, [])
+        if (authChecked) getAvailableRooms();
+    }, [authChecked])
+
+    if (!authChecked) return null;
 
     // Filter rooms based on search query
     const filteredRooms = rooms.filter(room =>
@@ -26,7 +30,7 @@ export default function Room() {
         const csrftoken = await getcsrftoken();
         try {
             const response = await axios.get(
-                "http://localhost:8000/api/getavailablerooms/",
+                `${API_BASE_URL}/api/getavailablerooms/`,
                 {
                     headers: {
                         "X-CSRFToken": csrftoken.value, // Include the CSRF token in the request headers

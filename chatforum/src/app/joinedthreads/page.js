@@ -4,6 +4,7 @@ import axios from 'axios'
 import getcsrftoken from '@/helpers/getcsrftoken'
 import Layout from '../components/layout/Layout'
 import ThreadCard from '../components/threadcard/Threadcard'
+import { API_BASE_URL } from "@/config/api";
 
 export default function CreatedThreads() {
   const [createdThreads, setcreatedThreads] = useState([])
@@ -14,7 +15,7 @@ export default function CreatedThreads() {
 
   const getcreatedThreads = async () => {
     const csrftoken = await getcsrftoken()
-    const response = await axios.get("http://localhost:8000/api/getCreatedThreads/", {
+    const response = await axios.get(`${API_BASE_URL}/api/getCreatedThreads/`, {
       headers: {
         "X-CSRFToken": csrftoken.value, // Include the CSRF token in the request headers
       },
@@ -27,7 +28,7 @@ export default function CreatedThreads() {
   const handleDelete = async (roomname, threadid) => {
     const csrftoken = await getcsrftoken()
     try {
-      const response = await axios.get(`http://localhost:8000/api/deletethreads/${roomname}/${threadid}`,
+      const response = await axios.get(`${API_BASE_URL}/api/deletethreads/${encodeURIComponent(roomname)}/${threadid}`,
         {
           headers: { "X-CSRFToken": csrftoken.value },
           withCredentials: true
@@ -53,7 +54,7 @@ export default function CreatedThreads() {
     console.log("called")
     const csrftoken = await getcsrftoken()
     try {
-      const response = axios.post(`http://localhost:8000/api/editthreads/`,
+      const response = axios.post(`${API_BASE_URL}/api/editthreads/`,
         {
           title: newThreadTitle,
           id: editThreadId

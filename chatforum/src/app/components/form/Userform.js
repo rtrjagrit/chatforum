@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { API_BASE_URL } from "@/config/api";
 
 // Define the validation schema using Zod
 const signupSchema = z.object({
@@ -30,7 +31,7 @@ export default function Userform() {
   const onSubmit = async (data) => {
     try {
       const response = await axios.post(
-        "http://localhost:8000/api/register/",
+        `${API_BASE_URL}/api/register/`,
         data
       );
       if (response.data.status === "successful") {

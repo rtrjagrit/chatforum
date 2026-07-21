@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import getcsrftoken from "@/helpers/getcsrftoken";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
+import { API_BASE_URL } from "@/config/api";
 
 export default function AdminLogin() {
     const router = useRouter();
@@ -24,7 +25,7 @@ export default function AdminLogin() {
         try {
             let csrftoken = await getcsrftoken();
             const response = await axios.post(
-                "http://localhost:8000/api/signin/",
+                `${API_BASE_URL}/api/signin/`,
                 adminDetails,
             );
 

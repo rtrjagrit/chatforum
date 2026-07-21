@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import getcsrftoken from "@/helpers/getcsrftoken";
 import axios from "axios";
+import { API_BASE_URL } from "@/config/api";
 
 export default function Page({ params }) {
   const [messages, setMessages] = useState([]); // Ensure it's always an array
@@ -12,7 +13,7 @@ export default function Page({ params }) {
     try {
       const csrftoken = await getcsrftoken();
       const messagesResponse = await axios.get(
-        `http://localhost:8000/api/getMessages/${params.id}/`,
+        `${API_BASE_URL}/api/getMessages/${params.id}/`,
         {
           headers: { "X-CSRFToken": csrftoken.value },
           withCredentials: true,

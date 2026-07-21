@@ -6,11 +6,16 @@ import Button from "../components/button/Button";
 import AnimatedText from "../components/animatedtext/Animatedtext";
 import getcsrftoken from "@/helpers/getcsrftoken";
 import { useRouter } from "next/navigation";
+import { API_BASE_URL } from "@/config/api";
+import useAuthGuard from "@/helpers/useAuthGuard";
 
 export default function ProfilePictureUpload() {
+  const authChecked = useAuthGuard();
   const router= useRouter()
   const [image, setImage] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
+
+  if (!authChecked) return null;
 
   const handleRemove = () => {
     if (previewUrl) {
@@ -44,7 +49,7 @@ export default function ProfilePictureUpload() {
 
     try {
       const response = await axios.post(
-        "http://localhost:8000/api/uploadprofilepicture/",
+        `${API_BASE_URL}/api/uploadprofilepicture/`,
         formData,
         {
           headers: {

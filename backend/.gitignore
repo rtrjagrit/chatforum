@@ -1,8 +1,6 @@
 # Django environment variables
 .env
 venv/
-# Django migrations
-**/migrations/
 
 # Database files
 *.sqlite3
@@ -10,6 +8,7 @@ venv/
 
 # Static and media files (if you generate these locally)
 static/
+staticfiles/
 media/
 
 # Python cache files

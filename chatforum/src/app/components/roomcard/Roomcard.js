@@ -2,15 +2,16 @@ import getcsrftoken from '@/helpers/getcsrftoken';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import React from 'react'
+import { API_BASE_URL } from "@/config/api";
 
 
 export default function Roomcard({ name, description }) {
     const router = useRouter()
     const joinroom = async () => {
         const csrftoken = await getcsrftoken()
-        const room_name = name;
+        const room_name = encodeURIComponent(name);
         try {
-            const response = await axios.get(`http://localhost:8000/api/${room_name}/joinroom/`,
+            const response = await axios.get(`${API_BASE_URL}/api/${room_name}/joinroom/`,
                 {
                     headers: {
                         "X-CSRFToken": csrftoken.value,
@@ -19,7 +20,7 @@ export default function Roomcard({ name, description }) {
                 }
             );
             if (response.data.status == "successful") {
-                router.push(`/rooms/${name}`)
+                router.push(`/rooms/${room_name}`)
             }
         } catch (err) {
             console.log(err.message);

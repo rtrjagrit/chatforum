@@ -1,11 +1,7 @@
-"use server"
-import { cookies } from 'next/headers';
-
 export default async function getcsrftoken() {
-    const cookieStore = cookies()
-    const token = cookieStore.get('csrftoken')
-    // console.log('Token:', token);
-
-
-    return token
+    if (typeof document === "undefined") {
+        return { value: undefined };
+    }
+    const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]*)/);
+    return { value: match ? decodeURIComponent(match[1]) : undefined };
 }

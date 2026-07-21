@@ -6,7 +6,9 @@ from django.http import JsonResponse
 from .serializers import RoomSerializer,ThreadSerializer,MessageSerializer,ActiveThreadSerializer
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.paginator import Paginator
+from django.conf import settings
 import json
+import os
 import pandas as pd
 import numpy as np
 import re
@@ -227,8 +229,8 @@ def getrelatedthreads(request, room_name):
     print("Query:", query)
     
     tokens = tokenizequery(query)
-    embeddings = loadembeddings(r"E:\questions\word_embeddings.csv")
-    
+    embeddings = loadembeddings(os.path.join(settings.BASE_DIR, 'data', 'word_embeddings.csv'))
+
     related_words = set()
     similarity_map = {}
 
@@ -265,8 +267,8 @@ def getallthreads(request):
     print("Query:", query)
     
     tokens = tokenizequery(query)
-    embeddings = loadembeddings(r"E:\questions\word_embeddings.csv")
-    
+    embeddings = loadembeddings(os.path.join(settings.BASE_DIR, 'data', 'word_embeddings.csv'))
+
     related_words = set()
     similarity_map = {}
 

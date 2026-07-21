@@ -7,6 +7,7 @@ import getcsrftoken from "@/helpers/getcsrftoken";
 import Link from "next/link";
 import { IoSearchSharp } from "react-icons/io5";
 import { MagnifyingGlass } from 'react-loader-spinner'
+import { API_BASE_URL } from "@/config/api";
 
 export default function RoomPage({ params }) {
   const [threads, setThreads] = useState([]);
@@ -27,7 +28,7 @@ export default function RoomPage({ params }) {
     const csrftoken = await getcsrftoken();
     try {
       const response = await axios.get(
-        `http://localhost:8000/api/${params.name}/getthreads/`,
+        `${API_BASE_URL}/api/${encodeURIComponent(params.name)}/getthreads/`,
         {
           headers: { "X-CSRFToken": csrftoken.value },
           withCredentials: true,
@@ -52,7 +53,7 @@ export default function RoomPage({ params }) {
 
     try {
       const response = await axios.post(
-        `http://localhost:8000/api/${params.name}/addthread/`,
+        `${API_BASE_URL}/api/${encodeURIComponent(params.name)}/addthread/`,
         threadDetails,
         {
           headers: { "X-CSRFToken": csrftoken.value },
@@ -73,7 +74,7 @@ export default function RoomPage({ params }) {
       setThreads([])
       setIsLoading(true)
       const csrftoken= await getcsrftoken()
-      const response= await axios.post(`http://localhost:8000/api/getrelatedthreads/${params.name}/`,threadquery,{
+      const response= await axios.post(`${API_BASE_URL}/api/getrelatedthreads/${encodeURIComponent(params.name)}/`,threadquery,{
         headers: { "X-CSRFToken": csrftoken.value },
             withCredentials: true,
       })

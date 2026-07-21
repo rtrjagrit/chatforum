@@ -6,9 +6,10 @@ import { FaEye, FaTrash } from "react-icons/fa";
 import getcsrftoken from '@/helpers/getcsrftoken';
 import { useRouter } from "next/navigation";
 import { ThreeDots } from "react-loader-spinner";
+import { API_BASE_URL } from "@/config/api";
 
 
-export default function page({ params }) {
+export default function Page({ params }) {
     const router = useRouter()
     const [isLoading, setIsLoading] = useState(false)
     const [threads, setThreads] = useState([])
@@ -22,7 +23,7 @@ export default function page({ params }) {
         try {
             setIsLoading(true)
             const csrftoken = await getcsrftoken()
-            const response = await axios.get(`http://localhost:8000/api/${params.name}/getthreads`, {
+            const response = await axios.get(`${API_BASE_URL}/api/${encodeURIComponent(params.name)}/getthreads`, {
                 headers: { "X-CSRFToken": csrftoken.value },
                 withCredentials: true,
             });
@@ -47,7 +48,7 @@ export default function page({ params }) {
         const csrftoken = await getcsrftoken()
         try {
             setIsLoading(true)
-            const response = await axios.get(`http://localhost:8000/api/deletethreads/${params.name}/${threadid}`,
+            const response = await axios.get(`${API_BASE_URL}/api/deletethreads/${encodeURIComponent(params.name)}/${threadid}`,
                 {
                     headers: { "X-CSRFToken": csrftoken.value },
                     withCredentials: true
@@ -94,7 +95,7 @@ export default function page({ params }) {
                                 >
                                     <td className="border px-4 py-2">{thread.id}</td>
                                     <td className="border px-4 py-2">{thread.title}</td>
-                                    <td className="border px-4 py-2">{thread.created_by}</td>
+                                    <td className="border px-4 py-2">{thread.created_by?.username}</td>
                                     <td className="border px-4 py-2">{thread.created_at}</td>
                                     <td className="border px-4 py-2 text-center">
                                         <button className="text-red-500 hover:text-red-700 inline-block w-4 h-6"

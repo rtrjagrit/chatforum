@@ -6,9 +6,10 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { ThreeDots } from 'react-loader-spinner'
 import { FaTrash } from 'react-icons/fa'
+import { API_BASE_URL } from "@/config/api";
 
 
-export default function page() {
+export default function Page() {
     const [isLoading, setIsLoading] = useState(false)
     const [users, setUsers] = useState([])
     const [totalUsers, setTotalUsers] = useState(0)
@@ -21,7 +22,7 @@ export default function page() {
         const csrftoken = await getcsrftoken()
         try {
             setIsLoading(true)
-            const response = await axios.get('http://localhost:8000/api/getusers', {
+            const response = await axios.get(`${API_BASE_URL}/api/getusers`, {
                 headers: {
                     "X-CSRFToken": csrftoken.value,
                 },
@@ -46,7 +47,7 @@ export default function page() {
         const csrftoken = await getcsrftoken()
         try {
             setIsLoading(true)
-            const response = await axios.post('http://localhost:8000/api/deleteusers/', { userid: userid }, {
+            const response = await axios.post(`${API_BASE_URL}/api/deleteusers/`, { userid: userid }, {
                 headers: {
                     "X-CSRFToken": csrftoken.value,
                 },

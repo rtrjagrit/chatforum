@@ -9,6 +9,7 @@ import { CgClose } from "react-icons/cg";
 import Link from "next/link";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { API_BASE_URL, WS_BASE_URL } from "@/config/api";
 
 
 export default function ChatRoom({ params }) {
@@ -98,7 +99,7 @@ export default function ChatRoom({ params }) {
     let messagesResponse
     if(reload){
     messagesResponse = await axios.get(
-      `http://localhost:8000/api/getMessages/${threadId}/?page=${currentPageNumber-1}`,
+      `${API_BASE_URL}/api/getMessages/${threadId}/?page=${currentPageNumber-1}`,
       {
         headers: { "X-CSRFToken": csrftoken.value },
         withCredentials: true,
@@ -106,7 +107,7 @@ export default function ChatRoom({ params }) {
     );
   }else{
     messagesResponse = await axios.get(
-      `http://localhost:8000/api/getMessages/${threadId}/?page=${currentPageNumber}`,
+      `${API_BASE_URL}/api/getMessages/${threadId}/?page=${currentPageNumber}`,
       {
         headers: { "X-CSRFToken": csrftoken.value },
         withCredentials: true,
@@ -156,7 +157,7 @@ export default function ChatRoom({ params }) {
     async function fetchData() {
       const csrftoken = await getcsrftoken();
       const userProfile = await axios.get(
-        "http://localhost:8000/api/getprofiledata/",
+        `${API_BASE_URL}/api/getprofiledata/`,
         {
           headers: { "X-CSRFToken": csrftoken.value },
           withCredentials: true,
@@ -169,7 +170,7 @@ export default function ChatRoom({ params }) {
       if (!socketRef.current) {
         console.log(`Setting up WebSocket for threadId: ${threadId}`);
         socketRef.current = new WebSocket(
-          `ws://localhost:8000/ws/chat/${threadId}/`
+          `${WS_BASE_URL}/ws/chat/${threadId}/`
         );
         socketRef.current.onopen = () =>
           console.log(
@@ -266,7 +267,7 @@ export default function ChatRoom({ params }) {
   };
   const handleUpvote = async (messageid) => {
     const csrftoken = await getcsrftoken()
-    const response = await axios.get(`http://localhost:8000/api/handleUpVote/${messageid}/`,
+    const response = await axios.get(`${API_BASE_URL}/api/handleUpVote/${messageid}/`,
       {
         headers: { "X-CSRFToken": csrftoken.value },
         withCredentials: true,
@@ -291,7 +292,7 @@ export default function ChatRoom({ params }) {
   }
   const handleDownvote = async (messageid) => {
     const csrftoken = await getcsrftoken()
-    const response = await axios.get(`http://localhost:8000/api/handleDownVote/${messageid}/`,
+    const response = await axios.get(`${API_BASE_URL}/api/handleDownVote/${messageid}/`,
       {
         headers: { "X-CSRFToken": csrftoken.value },
         withCredentials: true,
@@ -376,7 +377,7 @@ export default function ChatRoom({ params }) {
           </button>
           }
           {/* Back to Threadroom */}
-          <Link href={`/rooms/${roomname}`} className="text-gray-600 hover:text-gray-700 font-semibold border border-gray-600 px-4 py-2 rounded">
+          <Link href={`/rooms/${encodeURIComponent(roomname)}`} className="text-gray-600 hover:text-gray-700 font-semibold border border-gray-600 px-4 py-2 rounded">
             Back to Threadroom
           </Link>
           

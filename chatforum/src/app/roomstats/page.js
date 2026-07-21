@@ -6,6 +6,7 @@ import { FaEye, FaTrash, FaPlus } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 import getcsrftoken from "@/helpers/getcsrftoken";
 import { ThreeDots } from "react-loader-spinner";
+import { API_BASE_URL } from "@/config/api";
 
 
 
@@ -34,7 +35,7 @@ export default function RoomStats() {
     const fetchRooms = async () => {
         setIsLoading(true)
         try {
-            const response = await axios.get("http://localhost:8000/api/getavailablerooms");
+            const response = await axios.get(`${API_BASE_URL}/api/getavailablerooms`);
             if (response.data.status == 'successful') {
                 setRooms(response.data.rooms);
                 setTotalRooms(response.data.rooms.length);
@@ -54,7 +55,7 @@ export default function RoomStats() {
         const csrftoken = await getcsrftoken()
         try {
             setIsLoading(true)
-            const response = await axios.get(`http://localhost:8000/api/deleterooms/${roomname}`,
+            const response = await axios.get(`${API_BASE_URL}/api/deleterooms/${encodeURIComponent(roomname)}`,
                 {
                     headers: { "X-CSRFToken": csrftoken.value },
                     withCredentials: true
@@ -77,7 +78,7 @@ export default function RoomStats() {
         setIsLoading(true)
         try {
 
-            const response = await axios.post(`http://localhost:8000/api/addrooms/`,
+            const response = await axios.post(`${API_BASE_URL}/api/addrooms/`,
                 JSON.stringify(roomDetails)
                 ,
                 {
@@ -104,7 +105,7 @@ export default function RoomStats() {
 
 
     const enterRoom = (roomname) => {
-        router.push(`/roomstats/${roomname}`);
+        router.push(`/roomstats/${encodeURIComponent(roomname)}`);
     };
 
     return (

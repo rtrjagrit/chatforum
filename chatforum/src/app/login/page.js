@@ -9,6 +9,7 @@ import { Discuss } from "react-loader-spinner";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { API_BASE_URL } from "@/config/api";
 
 // Zod validation schema
 const loginSchema = z.object({
@@ -33,7 +34,7 @@ export default function LoginPage() {
     setIsLoading(true);
     try {
       const response = await axios.post(
-        "http://localhost:8000/api/signin/",
+        `${API_BASE_URL}/api/signin/`,
         data,
         { withCredentials: true }
       );
@@ -112,7 +113,7 @@ export default function LoginPage() {
           </button>
           <ToastContainer />
           <div className="mt-6 text-center text-gray-600">
-            Don't have an account?{" "}
+            Don&apos;t have an account?{" "}
             <Link href="/" className="text-gray-700 hover:underline">
               Sign Up
             </Link>

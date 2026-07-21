@@ -12,6 +12,8 @@ import "react-toastify/dist/ReactToastify.css";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { API_BASE_URL } from "@/config/api";
+import useAuthGuard from "@/helpers/useAuthGuard";
 
 // Separate schemas for username and password validation
 const usernameSchema = z.object({
@@ -23,7 +25,8 @@ const passwordSchema = z.object({
     newpassword: z.string().min(6, "New password must be at least 6 characters"),
 });
 
-export default function page() {
+export default function Page() {
+    const authChecked = useAuthGuard();
     const router = useRouter();
     const [profileUrl, setProfileUrl] = useState("");
     const [profileDetails, setProfileDetails] = useState({});
@@ -41,8 +44,10 @@ export default function page() {
     });
 
     useEffect(() => {
-        getUserProfile();
-    }, []);
+        if (authChecked) getUserProfile();
+    }, [authChecked]);
+
+    if (!authChecked) return null;
 
     const handleEditUsername = () => {
         setEditUsernamePopup(true);
@@ -66,7 +71,7 @@ export default function page() {
         try {
             const csrftoken = await getcsrftoken();
             
-            const response = await axios.post("http://localhost:8000/api/updateInfo", {
+            const response = await axios.post(`${API_BASE_URL}/api/updateInfo`, {
                 type: "username",
                 username: data.username,
             }, {
@@ -105,7 +110,7 @@ export default function page() {
         try {
             const csrftoken = await getcsrftoken();
             
-            const response = await axios.post("http://localhost:8000/api/updateInfo", {
+            const response = await axios.post(`${API_BASE_URL}/api/updateInfo`, {
                 type: "password",
                 data
             }, {
@@ -145,7 +150,7 @@ export default function page() {
         try {
             const csrftoken = await getcsrftoken();
             const response = await axios.get(
-                "http://localhost:8000/api/getprofiledata/",
+                `${API_BASE_URL}/api/getprofiledata/`,
                 {
                     headers: {
                         "X-CSRFToken": csrftoken.value,
